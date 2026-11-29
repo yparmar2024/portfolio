@@ -70,7 +70,7 @@ export function createWorld(canvas, reducedMotion) {
     if (focused)
       focused = {
         ...focused,
-        ...room.surfaces.frame(focused.name, camera.aspect),
+        ...frameTarget(focused),
       };
     camera.updateProjectionMatrix();
     print.uniforms.resolution.value.set(
@@ -202,6 +202,11 @@ export function createWorld(canvas, reducedMotion) {
     last = performance.now();
   }
   document.addEventListener('visibilitychange', visibility);
+  function frameTarget(target) {
+    return target.frame
+      ? target.frame(camera.aspect)
+      : room.surfaces.frame(target.name, camera.aspect);
+  }
   function startView(target) {
     transition = {
       eye: camera.position.clone(),
@@ -238,14 +243,16 @@ export function createWorld(canvas, reducedMotion) {
   return {
     ready,
     setPage(name, index) {
-      room.surfaces.setPage(name, index);
+      const target = targets.find((t) => t.name === name);
+      if (target?.setSection) target.setSection(index);
+      else room.surfaces.setPage(name, index);
     },
     focus(name) {
       const target = targets.find((t) => t.name === name);
       if (target)
         startView({
           ...target,
-          ...room.surfaces.frame(name, camera.aspect),
+          ...frameTarget(target),
         });
     },
     clearFocus() {

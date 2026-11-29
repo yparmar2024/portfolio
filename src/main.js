@@ -10,7 +10,7 @@ import { createWorld } from './scene/world.js';
 
 const app = document.querySelector('#app');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-import { singleIcon, pageTemplate } from './ui/ui.js';
+import { destinations, singleIcon, pageTemplate } from './ui/ui.js';
 app.innerHTML = pageTemplate;
 const $ = (selector) => document.querySelector(selector);
 const canvas = $('#world'),
@@ -32,14 +32,19 @@ const { showDetails } = createDialogs($, copy, menu);
 let pageIndex = 0;
 function showPage(index) {
   pageIndex = index;
-  const length = projects.length;
-  const [, title, body, note] = readingPage('Projects', index);
-  world.setPage('Projects', index);
-  $('#scene-title').textContent = title;
-  $('#scene-body').textContent = body + ' · ' + note;
+  const resume = inspected === 'Résumé';
+  const length = resume ? 3 : projects.length;
   $('#page-count').textContent = index + 1 + ' / ' + length;
   $('#prev-page').disabled = index === 0;
   $('#next-page').disabled = index === length - 1;
+  world.setPage(inspected, index);
+  if (resume) {
+    status.textContent = 'Résumé section ' + (index + 1) + ' of ' + length;
+    return;
+  }
+  const [, title, body, note] = readingPage('Projects', index);
+  $('#scene-title').textContent = title;
+  $('#scene-body').textContent = body + ' · ' + note;
   $('#project-link').href =
     'https://github.com/yparmar2024/' + projects[index].repo;
   status.textContent = [title, body, note].join('. ');
@@ -54,13 +59,14 @@ function inspect(name) {
   world.focus(name);
   menu.select(name);
   $('#inspect-controls').hidden = false;
-  $('#surface-links').hidden = name === 'Experience';
+  $('#surface-links').hidden = name !== 'About' && name !== 'Projects';
+  $('#resume-link').hidden = name !== 'Résumé';
   $('#linkedin-link').hidden = name !== 'About';
   $('#github-link').hidden = name !== 'About';
   $('#project-link').hidden = name !== 'Projects';
   $('#scene-title').textContent = copy[name][1];
   $('#scene-body').textContent = copy[name][2];
-  $('#page-tools').hidden = name !== 'Projects';
+  $('#page-tools').hidden = name !== 'Projects' && name !== 'Résumé';
   if (name === 'About') $('#scene-body').textContent += ' ' + contactLine;
   if (name === 'Experience') {
     $('#scene-title').textContent = 'Experience board';
@@ -258,7 +264,7 @@ try {
   world = createWorld(canvas, reducedMotion);
   $('#replay').disabled = false;
   restart();
-  for (const name of ['About', 'Projects', 'Experience']) {
+  for (const name of destinations) {
     const button = document.createElement('button');
     button.className = 'hotspot game-prompt';
     button.dataset.name = name;

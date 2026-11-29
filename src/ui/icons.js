@@ -11,6 +11,9 @@ export const icons = {
   Experience: svg(
     '<rect x="4" y="10" width="24" height="17" rx="2"/><path d="M11 10V5h10v5M4 17q12 7 24 0M14 18h4v5h-4z"/>',
   ),
+  Résumé: svg(
+    '<rect x="3" y="5" width="26" height="18" rx="2"/><path d="M8 27h16M16 23v4M9 11h14M9 16h10"/>',
+  ),
   Records: svg(
     '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="4"/><path d="M9 18a7 7 0 0 1 5-9M18 23a7 7 0 0 0 5-9"/>',
   ),

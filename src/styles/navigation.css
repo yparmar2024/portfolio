@@ -93,7 +93,11 @@
 }
 .radial-item[data-item='About'] {
   top: 0;
-  left: 31.5%;
+  left: 2%;
+}
+.radial-item[data-item='Résumé'] {
+  top: 0;
+  right: 2%;
 }
 .radial-item[data-item='Projects'] {
   bottom: 8%;

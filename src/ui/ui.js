@@ -2,7 +2,7 @@ import { icons } from './icons.js';
 import { helpTemplate } from './help.js';
 export const singleIcon = `<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="single-ring" cx="40" cy="40" r="29"/><path class="triangle" d="M40 24 57 53H23Z"/></svg>`;
 const repeatIcon = `<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="ring-track" cx="40" cy="40" r="32"/><circle class="ring-fill" cx="40" cy="40" r="32" pathLength="100"/><circle class="inner-ring" cx="40" cy="40" r="19"/><rect class="square" x="31" y="31" width="18" height="18" rx="1"/><path class="triangle" d="M40 24 57 53H23Z"/></svg>`;
-const destinations = ['About', 'Projects', 'Experience'];
+export const destinations = ['About', 'Projects', 'Experience', 'Résumé'];
 const dockButton = (id, label, icon, attributes = '') =>
   `<button id="${id}" class="dock-button" aria-label="${label}" ${attributes}>${icons[icon]}<span class="control-tip" aria-hidden="true">${label}</span></button>`;
 export const pageTemplate = `
@@ -14,6 +14,7 @@ export const pageTemplate = `
     <nav id="inspect-controls" aria-label="Object inspection" hidden>
       <button id="back-room" class="game-prompt" aria-label="Return to room" aria-keyshortcuts="Escape"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="single-ring" cx="40" cy="40" r="29"/><circle class="back-ring" cx="40" cy="40" r="14"/></svg></button>
       <div id="page-tools" hidden><button id="prev-page" aria-label="Previous entry">↑</button><span id="page-count"></span><button id="next-page" aria-label="Next entry">↓</button></div>
+      <a id="resume-link" href="/resume/Yash_Parmar_Resume.pdf" target="_blank" rel="noopener" aria-label="Open the original résumé PDF" hidden>PDF ↗</a>
     </nav>
     <article id="scene-reading" class="sr-only" aria-labelledby="scene-title" tabindex="-1" hidden>
       <h1 id="scene-title"></h1><p id="scene-body"></p>

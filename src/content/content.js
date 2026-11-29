@@ -1,5 +1,10 @@
 import { readingPage } from './portfolio-pages.js';
 export const copy = {
+  Résumé: [
+    'DESK COMPUTER',
+    'Yash Parmar’s résumé',
+    'Use the up and down controls to read the résumé on the laptop.',
+  ],
   About: [
     'CS + MATH / STEVENS',
     'Hey, I’m Yash.',
