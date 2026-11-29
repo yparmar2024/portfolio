@@ -1,4 +1,4 @@
-import { roles } from './portfolio-pages.js';
+import { roles } from '../../content/portfolio-pages.js';
 import { paintParagraph, wrapPrintText } from './print-layout.js';
 
 export const boardSize = [1800, 1236];

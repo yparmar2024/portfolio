@@ -1,4 +1,4 @@
-import { openSurfaceLink } from './surface-links.js';
+import { openSurfaceLink } from '../scene/surfaces/surface-links.js';
 
 export function bindCanvas(
   canvas,

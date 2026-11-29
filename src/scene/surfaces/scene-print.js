@@ -1,7 +1,7 @@
 import { paintSurfaceLinks } from './surface-links.js';
 import { boardSize, drawExperienceBoard } from './experience-board.js';
-import { readingPage } from './portfolio-pages.js';
-import { contactLine, copy, sectionNotes } from './content.js';
+import { readingPage } from '../../content/portfolio-pages.js';
+import { contactLine, copy, sectionNotes } from '../../content/content.js';
 import { paintParagraph as paragraph, fitBodySize } from './print-layout.js';
 
 export const printSizes = {

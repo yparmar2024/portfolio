@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createProgress } from '../src/progress.js';
+import { createProgress } from '../src/interaction/progress.js';
 function harness(target = 3) {
   let now = 0,
     id = 0,

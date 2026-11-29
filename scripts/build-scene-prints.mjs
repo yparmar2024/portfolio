@@ -14,9 +14,12 @@ try {
   );
   await page.goto('http://localhost:5173/__print-authoring');
   const prints = await page.evaluate(async () => {
-    const { drawScenePrint, printSizes } = await import('/src/scene-print.js');
-    const { loadBoardLogos } = await import('/src/experience-board.js');
-    const { loadSurfaceIcons } = await import('/src/surface-links.js');
+    const { drawScenePrint, printSizes } =
+      await import('/src/scene/surfaces/scene-print.js');
+    const { loadBoardLogos } =
+      await import('/src/scene/surfaces/experience-board.js');
+    const { loadSurfaceIcons } =
+      await import('/src/scene/surfaces/surface-links.js');
     await Promise.all([loadBoardLogos(), loadSurfaceIcons()]);
     return Object.keys(printSizes).map((name) => [
       name,

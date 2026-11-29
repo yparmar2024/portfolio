@@ -11,8 +11,9 @@ test('personalized print fits every surface in desktop and portrait layouts', as
   );
   await page.goto('/__print-check');
   const prints = await page.evaluate(async () => {
-    const { drawScenePrint, printSizes } = await import('/src/scene-print.js');
-    const { copy } = await import('/src/content.js');
+    const { drawScenePrint, printSizes } =
+      await import('/src/scene/surfaces/scene-print.js');
+    const { copy } = await import('/src/content/content.js');
     const original = CanvasRenderingContext2D.prototype.fillText;
     let drawn;
     CanvasRenderingContext2D.prototype.fillText = function (text, x, y) {

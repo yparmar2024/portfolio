@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PerspectiveCamera, Vector3 } from 'three';
-import { frameSurface } from '../src/inspection-frame.js';
+import { frameSurface } from '../src/scene/surfaces/inspection-frame.js';
 
 for (const aspect of [1440 / 900, 390 / 844, 320 / 568]) {
   test(`reading surfaces fit the safe viewport at aspect ${aspect.toFixed(2)}`, () => {

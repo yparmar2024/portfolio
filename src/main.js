@@ -1,16 +1,16 @@
-import { openSurfaceLink } from './surface-links.js';
-import { bindCanvas } from './input.js';
-import { createDialogs } from './dialogs.js';
-import { createNavigation } from './navigation.js';
-import { projects, roles, readingPage } from './portfolio-pages.js';
-import { contactLine, copy } from './content.js';
+import { openSurfaceLink } from './scene/surfaces/surface-links.js';
+import { bindCanvas } from './interaction/input.js';
+import { createDialogs } from './ui/dialogs.js';
+import { createNavigation } from './interaction/navigation.js';
+import { projects, roles, readingPage } from './content/portfolio-pages.js';
+import { contactLine, copy } from './content/content.js';
 import './style.css';
-import { createProgress } from './progress.js';
-import { createWorld } from './world.js';
+import { createProgress } from './interaction/progress.js';
+import { createWorld } from './scene/world.js';
 
 const app = document.querySelector('#app');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-import { singleIcon, pageTemplate } from './ui.js';
+import { singleIcon, pageTemplate } from './ui/ui.js';
 app.innerHTML = pageTemplate;
 const $ = (selector) => document.querySelector(selector);
 const canvas = $('#world'),

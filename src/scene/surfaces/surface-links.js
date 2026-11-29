@@ -1,4 +1,4 @@
-import { projects } from './portfolio-pages.js';
+import { projects } from '../../content/portfolio-pages.js';
 
 const images = new Map();
 

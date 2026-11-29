@@ -1,11 +1,11 @@
-import { loadSurfaceIcons } from './surface-links.js';
+import { loadSurfaceIcons } from './surfaces/surface-links.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
-import { createSceneSurfaces } from './scene-surfaces.js';
+import { createSceneSurfaces } from './surfaces/scene-surfaces.js';
 
-import { loadBoardLogos } from './experience-board.js';
+import { loadBoardLogos } from './surfaces/experience-board.js';
 
 // Blender's rear window is (-.42, 6.25). Rotate it toward the exterior at Z=0.
 export async function loadRoom(scene, renderer) {

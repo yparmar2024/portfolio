@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { copy } from '../src/content.js';
+import { copy } from '../src/content/content.js';
 
 test('radial navigation, keyboard dismissal, and mobile reading', async ({
   page,

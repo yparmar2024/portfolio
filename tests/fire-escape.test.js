@@ -5,7 +5,7 @@ import {
   deckSegments,
   FLOORS,
   STAIR_OPENING,
-} from '../src/fire-escape.js';
+} from '../src/scene/fire-escape.js';
 
 test('deck has an unobstructed descending stairwell and continuous side walkways', () => {
   for (const x of [-1.2, -0.8, -0.35]) {

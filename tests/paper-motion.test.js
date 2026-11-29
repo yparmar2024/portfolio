@@ -5,7 +5,7 @@ import {
   paperScale,
   PAPER_ARRIVAL_MS,
   PAPER_DISTANCE,
-} from '../src/paper-motion.js';
+} from '../src/scene/paper-motion.js';
 
 test('wind flight crosses the frame, overshoots in depth and settles for every variant', () => {
   for (const side of [-1, 1]) {
