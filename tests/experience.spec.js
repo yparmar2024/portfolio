@@ -196,7 +196,7 @@ test('Blender room inspection, return, and model-load failure', async ({
       await expect(page.locator('.experience-note')).toHaveCount(0);
     } else if (name === 'Résumé') {
       await page.getByRole('button', { name, exact: true }).click();
-      await expect(page.locator('#page-count')).toHaveText('1 / 3');
+      await expect(page.locator('#page-tools')).toBeHidden();
     } else {
       await page.locator('#menu-toggle').click();
       await page.locator(`[data-item="${name}"]`).click();
@@ -209,16 +209,6 @@ test('Blender room inspection, return, and model-load failure', async ({
     await expect(page.locator('#details')).toBeHidden();
     await expect(page.locator('#scene-body')).not.toBeEmpty();
     await expect(page.locator('#scene-reading')).toBeFocused();
-    if (name === 'Résumé') {
-      await page.locator('#next-page').click();
-      await page.locator('#next-page').click();
-      await expect(page.locator('#page-count')).toHaveText('3 / 3');
-      await expect(page.locator('#next-page')).toBeDisabled();
-      const pdf = await page.request.get(
-        await page.locator('#resume-link').getAttribute('href'),
-      );
-      expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
-    }
     await page.locator('#back-room').click();
     await expect(page.locator('#app')).toHaveAttribute('data-focus', '');
   }

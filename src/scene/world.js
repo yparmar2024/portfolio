@@ -243,9 +243,7 @@ export function createWorld(canvas, reducedMotion) {
   return {
     ready,
     setPage(name, index) {
-      const target = targets.find((t) => t.name === name);
-      if (target?.setSection) target.setSection(index);
-      else room.surfaces.setPage(name, index);
+      room.surfaces.setPage(name, index);
     },
     focus(name) {
       const target = targets.find((t) => t.name === name);

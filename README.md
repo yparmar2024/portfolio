@@ -4,7 +4,7 @@ My portfolio is a moonlit 3D room inspired by Spider-Verse. Start on the fire es
 
 - **Whiteboard** — Meet me and find my GitHub, LinkedIn, and email.
 - **Notebook** — Flip through Morf, Graphos, and SleepyU, with a GitHub link for each project.
-- **Desk computer** — Select the triangle on the left laptop and use the arrows to read my résumé on its screen.
+- **Desk computer** — Select the triangle on the left laptop to read my résumé on its screen.
 - **Pinboard** — Read the five roles from my résumé in chronological order.
 
 Drag or swipe to look around. Select an object or use the navigation wheel to move in for a closer look. Press **Esc** or select the red circle to return to the room. The **?** button opens the control guide.

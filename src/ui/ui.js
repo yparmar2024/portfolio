@@ -14,7 +14,6 @@ export const pageTemplate = `
     <nav id="inspect-controls" aria-label="Object inspection" hidden>
       <button id="back-room" class="game-prompt" aria-label="Return to room" aria-keyshortcuts="Escape"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="single-ring" cx="40" cy="40" r="29"/><circle class="back-ring" cx="40" cy="40" r="14"/></svg></button>
       <div id="page-tools" hidden><button id="prev-page" aria-label="Previous entry">↑</button><span id="page-count"></span><button id="next-page" aria-label="Next entry">↓</button></div>
-      <a id="resume-link" href="/resume/Yash_Parmar_Resume.pdf" target="_blank" rel="noopener" aria-label="Open the original résumé PDF" hidden>PDF ↗</a>
     </nav>
     <article id="scene-reading" class="sr-only" aria-labelledby="scene-title" tabindex="-1" hidden>
       <h1 id="scene-title"></h1><p id="scene-body"></p>

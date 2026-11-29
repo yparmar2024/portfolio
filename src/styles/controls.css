@@ -119,11 +119,6 @@
   padding: 0 4px;
   white-space: nowrap;
 }
-@media (max-width: 490px) {
-  #app[data-focus='Résumé'] #inspect-controls {
-    bottom: max(82px, calc(env(safe-area-inset-bottom) + 64px));
-  }
-}
 @media (max-width: 410px) {
   #app[data-focus='Projects'] #inspect-controls {
     bottom: max(82px, calc(env(safe-area-inset-bottom) + 64px));
@@ -167,16 +162,4 @@
   clip-path: none;
   outline: 2px solid var(--cyan);
   outline-offset: 2px;
-}
-
-#resume-link {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding: 0 8px;
-  border: 2px solid var(--paper);
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 13px;
-  text-decoration: none;
 }

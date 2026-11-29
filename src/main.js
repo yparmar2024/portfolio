@@ -32,16 +32,11 @@ const { showDetails } = createDialogs($, copy, menu);
 let pageIndex = 0;
 function showPage(index) {
   pageIndex = index;
-  const resume = inspected === 'Résumé';
-  const length = resume ? 3 : projects.length;
+  const length = projects.length;
   $('#page-count').textContent = index + 1 + ' / ' + length;
   $('#prev-page').disabled = index === 0;
   $('#next-page').disabled = index === length - 1;
-  world.setPage(inspected, index);
-  if (resume) {
-    status.textContent = 'Résumé section ' + (index + 1) + ' of ' + length;
-    return;
-  }
+  world.setPage('Projects', index);
   const [, title, body, note] = readingPage('Projects', index);
   $('#scene-title').textContent = title;
   $('#scene-body').textContent = body + ' · ' + note;
@@ -60,13 +55,12 @@ function inspect(name) {
   menu.select(name);
   $('#inspect-controls').hidden = false;
   $('#surface-links').hidden = name !== 'About' && name !== 'Projects';
-  $('#resume-link').hidden = name !== 'Résumé';
   $('#linkedin-link').hidden = name !== 'About';
   $('#github-link').hidden = name !== 'About';
   $('#project-link').hidden = name !== 'Projects';
   $('#scene-title').textContent = copy[name][1];
   $('#scene-body').textContent = copy[name][2];
-  $('#page-tools').hidden = name !== 'Projects' && name !== 'Résumé';
+  $('#page-tools').hidden = name !== 'Projects';
   if (name === 'About') $('#scene-body').textContent += ' ' + contactLine;
   if (name === 'Experience') {
     $('#scene-title').textContent = 'Experience board';
