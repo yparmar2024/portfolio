@@ -1,46 +1,24 @@
-# Yash Parmar | Career Edition ⛏️
+# Yash Parmar — After Hours
 
-> **Current Version:** v1.0.2
+My portfolio is a moonlit 3D room inspired by Spider-Verse. Start on the fire escape, peel away the name tag, and open the window to step inside. You can also choose **Enter room** from the menu to skip the intro. [Visit my portfolio](https://www.yparmar.dev/)
 
-> **Status:** Online & Open to Work
+- **Whiteboard** — Meet me and find my GitHub, LinkedIn, and email.
+- **Notebook** — Flip through Morf, Graphos, and SleepyU, with a GitHub link for each project.
+- **Pinboard** — Read the five roles from my résumé in chronological order.
 
-> **Live Demo:** [https://yparmar.dev]
+Drag or swipe to look around. Select an object or use the navigation wheel to move in for a closer look. Press **Esc** or select the red circle to return to the room. The **?** button opens the control guide.
 
-Welcome to **Career Mode**. This is an immersive, interactive developer portfolio styled after the **Minecraft Java Edition** interface.
+Built with Three.js, JavaScript, and Vite. The room was modeled in Blender.
 
-Unlike traditional portfolios, this application is a fully functional **React State Engine** that simulates inventory management, crafting logic, and 3D environment rendering directly in the browser.
+## Run locally
 
-## 🎮 Features & Mechanics
+With Node.js 22.13 or newer, run:
 
-### 1. The Crafting Engine
-I built a custom recipe validation system that treats my technical skills as "Ingredients."
-* **Logic:** The app checks the 2x2 grid state against a `recipes.json` lookup table in real-time.
-* **Validation:** Enforces strict type-checking (e.g., preventing skills in armor slots).
-* **Reward:** Successfully crafting a project triggers a custom "Achievement Get!" toast notification and unlocks project metadata.
+```sh
+npm ci
+npm run dev
+```
 
-### 2. CareerOS Terminal (CLI)
-A custom-built Command Line Interface providing a "developer-first" navigation experience.
-* **Shell Logic:** Built a tree-traversal engine to support standard commands (`ls`, `cd`, `pwd`, `cat`).
-* **Immersion:** Includes a simulated boot sequence and system logs to showcase backend/infrastructure interests.
+Open the URL Vite prints. The 3D experience requires WebGL 2. The page offers a readable introduction if the scene cannot load.
 
-### 3. 3D Rendering & Performance
-* **Tech:** Built with **React Three Fiber (R3F)** and **Three.js**.
-* **Optimization:** The 3D player model uses a custom `useSpineTwist` hook to track mouse movement efficiently without causing re-renders on the main UI thread.
-* **Assets:** Optimized textures and geometries ensure fast load times and smooth FPS across devices.
-
-### 4. Dynamic Audio System
-* **SoundContext:** A global audio manager handling concurrent SFX (UI clicks) and background music (`otherside.mp3`) with volume normalization and mute toggles.
-
----
-
-## 🛠️ Tech Stack
-
-* **Frontend:** React 18, Vite
-* **3D Engine:** Three.js / React Three Fiber / Drei
-* **State Management:** React Context API + Custom Hooks
-* **Styling:** CSS Modules (Scoped isolation)
-* **DevOps:** GitHub Actions (Build Automation) & Vercel (Edge Deployment)
-
----
-
-> *"You cannot sleep now, there are bugs nearby."* — **Yash Parmar**
+The [project notes](context/docs/description.md) cover the implementation, Blender workflow, and planned improvements.
