@@ -6,22 +6,48 @@ export function bindCanvas(
 ) {
   let drag = null,
     dragged = false;
-  const stage = canvas.closest('main');
+  // Capture on the document: touches may straddle the scene, dock or a dialog.
+  let pinching = false;
+  const capture = { capture: true, passive: false };
   function suppressPinch(event) {
-    if (event.touches && event.touches.length < 2) return;
+    if (event.type === 'touchstart' && event.touches.length === 1)
+      pinching = false;
+    if (event.touches?.length > 1 || event.type.startsWith('gesture'))
+      pinching = true;
+    if (!pinching) return;
     drag = null;
     dragged = true;
     if (event.cancelable) event.preventDefault();
   }
-  // Safari can deliver native gesture events in addition to pointer events.
   for (const type of [
     'touchstart',
     'touchmove',
+    'touchend',
+    'touchcancel',
     'gesturestart',
     'gesturechange',
+    'gestureend',
   ]) {
-    stage.addEventListener(type, suppressPinch, { passive: false });
+    document.addEventListener(type, suppressPinch, capture);
   }
+  document.addEventListener(
+    'pointerdown',
+    (event) => {
+      if (event.isPrimary) pinching = false;
+    },
+    true,
+  );
+  // Discard the compatibility click from the last lifted finger, including on buttons.
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (pinching && event.detail) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    },
+    true,
+  );
   canvas.onclick = (event) => {
     if (dragged) {
       dragged = false;
