@@ -1,8 +1,9 @@
 import { icons } from './icons.js';
+import resumeTranscript from '../content/resume.html?raw';
 import { helpTemplate } from './help.js';
 export const singleIcon = `<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="single-ring" cx="40" cy="40" r="29"/><path class="triangle" d="M40 24 57 53H23Z"/></svg>`;
 const repeatIcon = `<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="ring-track" cx="40" cy="40" r="32"/><circle class="ring-fill" cx="40" cy="40" r="32" pathLength="100"/><circle class="inner-ring" cx="40" cy="40" r="19"/><rect class="square" x="31" y="31" width="18" height="18" rx="1"/><path class="triangle" d="M40 24 57 53H23Z"/></svg>`;
-const destinations = ['About', 'Projects', 'Experience'];
+export const destinations = ['About', 'Projects', 'Experience', 'Résumé'];
 const dockButton = (id, label, icon, attributes = '') =>
   `<button id="${id}" class="dock-button" aria-label="${label}" ${attributes}>${icons[icon]}<span class="control-tip" aria-hidden="true">${label}</span></button>`;
 export const pageTemplate = `
@@ -17,6 +18,7 @@ export const pageTemplate = `
     </nav>
     <article id="scene-reading" class="sr-only" aria-labelledby="scene-title" tabindex="-1" hidden>
       <h1 id="scene-title"></h1><p id="scene-body"></p>
+      <div id="resume-transcript" hidden>${resumeTranscript}</div>
     </article>
     <nav id="surface-links" aria-label="Links on the inspected object" hidden>
       <a id="linkedin-link" class="surface-link" href="https://www.linkedin.com/in/yparmar" aria-label="LinkedIn" hidden><img src="/contact-icons/linkedin.svg" alt=""></a>
