@@ -58,6 +58,7 @@ function inspect(name) {
   $('#linkedin-link').hidden = name !== 'About';
   $('#github-link').hidden = name !== 'About';
   $('#project-link').hidden = name !== 'Projects';
+  $('#resume-transcript').hidden = name !== 'Résumé';
   $('#scene-title').textContent = copy[name][1];
   $('#scene-body').textContent = copy[name][2];
   $('#page-tools').hidden = name !== 'Projects';

@@ -197,6 +197,14 @@ test('Blender room inspection, return, and model-load failure', async ({
     } else if (name === 'Résumé') {
       await page.getByRole('button', { name, exact: true }).click();
       await expect(page.locator('#page-tools')).toBeHidden();
+      const article = page.getByRole('article', {
+        name: 'Yash Parmar’s résumé',
+      });
+      for (const name of ['Education', 'Experience', 'Projects', 'Skills'])
+        await expect(
+          article.getByRole('heading', { name, exact: true }),
+        ).toHaveCount(1);
+      await expect(article).toContainText('Quantum Pulse Consulting');
     } else {
       await page.locator('#menu-toggle').click();
       await page.locator(`[data-item="${name}"]`).click();
