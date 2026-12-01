@@ -1,11 +1,19 @@
 import * as THREE from 'three';
 import { frameSurface } from './inspection-frame.js';
 
-// Attach the page to the laptop display so edits to its pose also move the target.
+// Blender batches both right-desk monitors into a single mesh. Use the pane
+// farther from the entry window, next to the notebook.
 export function createResumeMonitor(root, renderer) {
-  const display = root.getObjectByName('Laptop_display');
+  const display = root.getObjectByName('Desk_Left__Monitor_cyan_glow');
   display.geometry.computeBoundingBox();
-  const bounds = display.geometry.boundingBox;
+  const split = display.geometry.boundingBox.getCenter(new THREE.Vector3()).z;
+  const bounds = new THREE.Box3();
+  const vertex = new THREE.Vector3();
+  const positions = display.geometry.getAttribute('position');
+  for (let i = 0; i < positions.count; i++) {
+    vertex.fromBufferAttribute(positions, i);
+    if (vertex.z > split) bounds.expandByPoint(vertex);
+  }
   const size = bounds.getSize(new THREE.Vector3());
   const screen = new THREE.Mesh(
     new THREE.PlaneGeometry(size.z, size.y),
@@ -13,8 +21,8 @@ export function createResumeMonitor(root, renderer) {
   );
   bounds.getCenter(screen.position);
   // Clear the modeled code strokes just in front of the glass.
-  screen.position.x = bounds.min.x - 0.004;
-  screen.rotation.y = -Math.PI / 2;
+  screen.position.x = bounds.max.x + 0.007;
+  screen.rotation.y = Math.PI / 2;
   screen.userData.interaction = 'résumé';
   display.add(screen);
   screen.updateWorldMatrix(true, false);
@@ -36,9 +44,6 @@ export function createResumeMonitor(root, renderer) {
       corners.push(page.localToWorld(new THREE.Vector3(x, y, 0)));
   const point = screen.getWorldPosition(new THREE.Vector3());
   const direction = screen.getWorldDirection(new THREE.Vector3());
-  // Read from just above the desk; the tilted glass faces down toward the mouse.
-  direction.y = 0.12;
-  direction.normalize();
   const frame = (aspect) => frameSurface(corners, direction, aspect);
 
   return { name: 'Résumé', point, frame };

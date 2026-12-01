@@ -3,7 +3,7 @@ export const copy = {
   Résumé: [
     'DESK COMPUTER',
     'Yash Parmar’s résumé',
-    'The full résumé is displayed on the laptop screen.',
+    'The full résumé is displayed on the right-hand monitor.',
   ],
   About: [
     'CS + MATH / STEVENS',
