@@ -1,7 +1,12 @@
 import { Vector3, MathUtils } from 'three';
 
 // Fit a real surface, including its tilt/depth, inside the safe reading area.
-export function frameSurface(corners, direction, aspect) {
+export function frameSurface(
+  corners,
+  direction,
+  aspect,
+  fill = { width: 0.87, height: 0.74 },
+) {
   const point = corners
     .reduce((sum, corner) => sum.add(corner), new Vector3())
     .multiplyScalar(1 / corners.length);
@@ -17,8 +22,8 @@ export function frameSurface(corners, direction, aspect) {
       distance,
       offset.dot(normal) +
         Math.max(
-          Math.abs(offset.dot(right)) / (vertical * aspect * 0.87),
-          Math.abs(offset.dot(up)) / (vertical * 0.74),
+          Math.abs(offset.dot(right)) / (vertical * aspect * fill.width),
+          Math.abs(offset.dot(up)) / (vertical * fill.height),
         ),
     );
   }

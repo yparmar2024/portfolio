@@ -1,4 +1,4 @@
-import { createResumeMonitor } from './surfaces/resume-monitor.js';
+import { createResumePoster } from './surfaces/resume-poster.js';
 import { loadSurfaceIcons } from './surfaces/surface-links.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -37,7 +37,7 @@ export async function loadRoom(scene, renderer) {
     point: anchor(`Target_${name}`),
     view: anchor(`View_${name}`),
   }));
-  targets.push(createResumeMonitor(root, renderer));
+  targets.push(createResumePoster(root, renderer));
   RectAreaLightUniformsLib.init();
   const windowLight = new THREE.RectAreaLight('#9fc6f5', 4.2, 3, 3.8);
   windowLight.position.set(0, 3.5, -0.6);

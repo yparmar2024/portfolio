@@ -195,11 +195,6 @@ test('Blender room inspection, return, and model-load failure', async ({
       await page.locator('[data-name="Experience"]').click();
       await expect(page.locator('.experience-note')).toHaveCount(0);
     } else if (name === 'Résumé') {
-      // Turn from the doorway toward the desk on the visitor's right.
-      await page.locator('#world').hover({ position: { x: 800, y: 600 } });
-      await page.mouse.down();
-      await page.mouse.move(660, 600, { steps: 6 });
-      await page.mouse.up();
       await page.getByRole('button', { name, exact: true }).click();
       await expect(page.locator('#page-tools')).toBeHidden();
       const article = page.getByRole('article', {
